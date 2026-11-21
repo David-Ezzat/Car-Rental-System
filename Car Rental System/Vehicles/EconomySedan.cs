@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Car_Rental_Company.Vehicles {
+namespace Car_Rental_System.Vehicles {
     internal class EconomySedan : Vehicle {
         #region Attributes & Properities
         private double fuelLevel;
