@@ -22,5 +22,12 @@
             DiscountRate = DefaultDiscountRate;
         }
         #endregion
+
+        #region Methods
+        public override string ToString() {
+            return $"Type: VIP - " +
+                $"{base.ToString()}";
+        }
+        #endregion
     }
 }

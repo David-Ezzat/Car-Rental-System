@@ -7,7 +7,6 @@ namespace Car_Rental_System.Vehicles {
     /// Represents an economy sedan vehicle with fuel level tracking and refueling penalties.
     /// </summary>
     internal class EconomySedan : Vehicle {
-
         #region Attributes & Properties
         private double fuelLevel;
 
@@ -25,10 +24,28 @@ namespace Car_Rental_System.Vehicles {
         #endregion
 
         #region Constructor
-        public EconomySedan(string plateNumber, string model, int yearOfManufacture, double baseRentalPrice, double currentOdometer, double fuelLevel) : base(plateNumber, model, yearOfManufacture, baseRentalPrice, currentOdometer) {
+        public EconomySedan(string plateNumber, string model, int yearOfManufacture, double baseRentalPrice, double currentOdometer, double fuelLevel)
+            : base(plateNumber, model, yearOfManufacture, baseRentalPrice, currentOdometer) {
             FuelLevel = fuelLevel;
         }
         #endregion
 
+        #region Methods
+        public override string ToString() {
+            return $"{base.ToString()} - " +
+                $"Fuel level: {FuelLevel}";
+        }
+
+        public override double CalculateInitialCost(int agreedRentalDays) {
+            return agreedRentalDays * BaseRentalPrice;
+        }
+
+        public override double CalculateReturnPenalty(int agreedRentalDays, double odometerReadingAtPickup, double odometerReadingAtReturn, double? fuelLevelAtPickup = null, double? fuelLevelAtReturn = null) {
+            if (fuelLevelAtPickup is null || fuelLevelAtReturn is null)
+                throw new ArgumentNullException(nameof(fuelLevelAtReturn), "Fuel level at pickup and return cannot be null.");
+            if (fuelLevelAtReturn < fuelLevelAtPickup) return LowFuelPenalty;
+            else return 0;
+        }
+        #endregion
     }
 }

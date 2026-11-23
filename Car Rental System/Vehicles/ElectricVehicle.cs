@@ -32,7 +32,25 @@ namespace Car_Rental_System.Vehicles {
         #region Constructor
         public ElectricVehicle(string plateNumber, string model, int yearOfManufacture, double baseRentalPrice, double currentOdometer, double batteryCapacity) : base(plateNumber, model, yearOfManufacture, baseRentalPrice, currentOdometer) {
             BatteryCapacity = batteryCapacity;
-        } 
+        }
         #endregion
+
+        #region Methods
+        public override string ToString() {
+            return $"{base.ToString()} - " +
+                $"Battery capacity: {BatteryCapacity} kWh";
+        }
+        public override double CalculateInitialCost(int agreedRentalDays) {
+            double cost = agreedRentalDays * BaseRentalPrice;
+            if (agreedRentalDays >= DiscountThresholdDays)
+                cost *= (1 - LongTermDiscountRate);
+            return cost + BatteryChargingFee;
+        }
+
+        public override double CalculateReturnPenalty(int agreedRentalDays, double odometerReadingAtPickup, double odometerReadingAtReturn, double? fuelLevelAtPickup = null, double? fuelLevelAtReturn = null) {
+            return 0;
+        }
+        #endregion
+
     }
 }

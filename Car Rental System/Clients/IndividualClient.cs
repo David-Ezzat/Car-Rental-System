@@ -26,5 +26,12 @@ namespace Car_Rental_System.Clients {
             DiscountRate = DefaultDiscountRate;
         }
         #endregion
+
+        #region Methods
+        public override string ToString() {
+            return $"Type: Individual - " +
+                $"{base.ToString()}";
+        }
+        #endregion
     }
 }

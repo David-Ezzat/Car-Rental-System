@@ -96,6 +96,14 @@ namespace Car_Rental_System.Clients {
                 throw new InvalidOperationException($"Client '{FullName}' has no active rentals to decrease.");
             ActiveRentalsCount--; 
         }
+
+        public override string ToString() {
+            return $"Id: {Id} - " +
+                $"Full name: {FullName} - " +
+                $"Phone number: {PhoneNumber} - " +
+                $"Active rentals count: {ActiveRentalsCount} - " +
+                $"Can rent more: {CanRentMore}";
+        }
         
         #endregion
 

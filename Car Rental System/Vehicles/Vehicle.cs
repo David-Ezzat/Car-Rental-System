@@ -9,9 +9,9 @@ namespace Car_Rental_System.Vehicles {
     internal abstract class Vehicle {
         #region Attributes & Properties
         public string PlateNumber { get; }
-        public string Model { get;  } 
+        public string Model { get; }
 
-        public int YearOfManufacture { get; } 
+        public int YearOfManufacture { get; }
 
         private double baseRentalPrice;
         public double BaseRentalPrice {
@@ -29,16 +29,14 @@ namespace Car_Rental_System.Vehicles {
             set {
                 if (value < currentOdometer)
                     throw new ArgumentOutOfRangeException(nameof(value), "New odometer reading cannot be less than the current reading.");
-                
+
                 if (value < 0)
                     throw new ArgumentOutOfRangeException(nameof(value), "Odometer reading cannot be negative.");
                 currentOdometer = value;
             }
-
         }
 
         public VehicleStatus Status { get; private set; }
-
         #endregion
 
         #region Constructors
@@ -55,9 +53,54 @@ namespace Car_Rental_System.Vehicles {
             BaseRentalPrice = baseRentalPrice;
             // Backing field defaults to 0, so any initial reading >= 0 passes validation.
             CurrentOdometer = currentOdometer;
+        }
 
-        } 
         #endregion
 
+        #region Methods
+        public override string ToString() {
+            return $"Plate number: {PlateNumber} - " +
+                $"Model: {Model} - " +
+                $"Year of manufacture: {YearOfManufacture} - " +
+                $"Rental price: {BaseRentalPrice} - " +
+                $"Odometer readings: {currentOdometer} - " +
+                $"Status: {Status}";
+        }
+
+        /// <summary>
+        /// Calculates the initial rental cost including category-specific fees and duration discounts.
+        /// </summary>
+        public abstract double CalculateInitialCost(int agreedRentalDays);
+
+        /// <summary>
+        /// Calculates category-specific penalties incurred upon vehicle return.
+        /// </summary>
+        public abstract double CalculateReturnPenalty(int agreedRentalDays, double odometerReadingAtPickup, double odometerReadingAtReturn, double? fuelLevelAtPickup = null, double? fuelLevelAtReturn = null);
+
+        /// <summary>
+        /// Marks the vehicle as available for rent.
+        /// </summary>
+        public void MarkAvailable() {
+            Status = VehicleStatus.Available;
+        }
+
+        /// <summary>
+        /// Marks an available vehicle as currently rented.
+        /// </summary>
+        public void MarkRented() {
+            if (Status != VehicleStatus.Available)
+                throw new InvalidOperationException($"Cannot rent a vehicle that is currently {Status}.");
+            Status = VehicleStatus.Rented;
+        }
+
+        /// <summary>
+        /// Sends an available vehicle to maintenance.
+        /// </summary>
+        public void MarkUnderMaintenance() {
+            if (Status != VehicleStatus.Available)
+                throw new InvalidOperationException($"Cannot maintain a vehicle that is currently {Status}.");
+            Status = VehicleStatus.UnderMaintenance;
+        }
+        #endregion
     }
 }
