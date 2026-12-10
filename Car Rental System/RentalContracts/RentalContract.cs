@@ -34,8 +34,8 @@ namespace Car_Rental_System.RentalContracts {
         public double? FuelLevelAtPickup { get; }
         public double? FuelLevelAtReturn { get; private set; }
 
-        public double InitialCost { get; }
-        public double? FinalCost { get; private set; } = null;
+        public decimal InitialCost { get; }
+        public decimal? FinalCost { get; private set; } = null;
 
         public ContractStatus Status { get; private set; }
         #endregion
@@ -56,7 +56,7 @@ namespace Car_Rental_System.RentalContracts {
             Vehicle = vehicle;
             AgreedRentalDays = agreedRentalDays;
             Status = ContractStatus.Active;
-            InitialCost = vehicle.CalculateInitialCost(AgreedRentalDays) * (1 - client.DiscountRate);
+            InitialCost = vehicle.CalculateInitialCost(AgreedRentalDays) * (1m - client.DiscountRate);
             Vehicle.MarkRented();
             OdometerReadingAtPickup = Vehicle.CurrentOdometer;
             Client.IncreaseRentalCount();
@@ -85,10 +85,10 @@ namespace Car_Rental_System.RentalContracts {
         /// <summary>
         /// Calculates the late return penalty charged at double the base daily rental rate per extra day.
         /// </summary>
-        private double CalculateLatePenalty(int actualRentalDays) {
+        private decimal CalculateLatePenalty(int actualRentalDays) {
             if (actualRentalDays <= AgreedRentalDays)
-                return 0;
-            return (actualRentalDays - AgreedRentalDays) * Vehicle.BaseRentalPrice * 2;
+                return 0m;
+            return (actualRentalDays - AgreedRentalDays) * Vehicle.BaseRentalPrice * 2m;
         }
 
         /// <summary>
@@ -114,8 +114,8 @@ namespace Car_Rental_System.RentalContracts {
             }
 
             // Calculate late and category-specific return penalties.
-            double latePenalty = CalculateLatePenalty(actualRentalDays);
-            double returnPenalty = Vehicle.CalculateReturnPenalty(AgreedRentalDays, OdometerReadingAtPickup, odometerReadingAtReturn, FuelLevelAtPickup, FuelLevelAtReturn);
+            decimal latePenalty = CalculateLatePenalty(actualRentalDays);
+            decimal returnPenalty = Vehicle.CalculateReturnPenalty(AgreedRentalDays, OdometerReadingAtPickup, odometerReadingAtReturn, FuelLevelAtPickup, FuelLevelAtReturn);
             FinalCost = InitialCost + latePenalty + returnPenalty;
 
             // Update contract, vehicle, and client states.

@@ -58,9 +58,9 @@ namespace Car_Rental_System.Clients {
 
         public int ActiveRentalsCount { get; private set; } = 0;
 
-        public double SecurityDeposit { get; protected set; }
+        public decimal SecurityDeposit { get; protected set; }
 
-        public double DiscountRate { get; protected set; }
+        public decimal DiscountRate { get; protected set; }
 
         public bool CanRentMore => ActiveRentalsCount < MaxVehiclesAllowed;
         #endregion

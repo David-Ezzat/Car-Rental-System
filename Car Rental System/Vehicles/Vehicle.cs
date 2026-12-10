@@ -13,8 +13,8 @@ namespace Car_Rental_System.Vehicles {
 
         public int YearOfManufacture { get; }
 
-        private double baseRentalPrice;
-        public double BaseRentalPrice {
+        private decimal baseRentalPrice;
+        public decimal BaseRentalPrice {
             get { return baseRentalPrice; }
             set {
                 if (value <= 0)
@@ -40,7 +40,7 @@ namespace Car_Rental_System.Vehicles {
         #endregion
 
         #region Constructors
-        protected Vehicle(string plateNumber, string model, int yearOfManufacture, double baseRentalPrice, double currentOdometer) {
+        protected Vehicle(string plateNumber, string model, int yearOfManufacture, decimal baseRentalPrice, double currentOdometer) {
             if (string.IsNullOrWhiteSpace(plateNumber))
                 throw new ArgumentException("Plate number cannot be empty or whitespace.", nameof(plateNumber));
 
@@ -70,12 +70,12 @@ namespace Car_Rental_System.Vehicles {
         /// <summary>
         /// Calculates the initial rental cost including category-specific fees and duration discounts.
         /// </summary>
-        public abstract double CalculateInitialCost(int agreedRentalDays);
+        public abstract decimal CalculateInitialCost(int agreedRentalDays);
 
         /// <summary>
         /// Calculates category-specific penalties incurred upon vehicle return.
         /// </summary>
-        public abstract double CalculateReturnPenalty(int agreedRentalDays, double odometerReadingAtPickup, double odometerReadingAtReturn, double? fuelLevelAtPickup = null, double? fuelLevelAtReturn = null);
+        public abstract decimal CalculateReturnPenalty(int agreedRentalDays, double odometerReadingAtPickup, double odometerReadingAtReturn, double? fuelLevelAtPickup = null, double? fuelLevelAtReturn = null);
 
         /// <summary>
         /// Marks the vehicle as available for rent.

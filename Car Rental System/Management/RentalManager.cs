@@ -137,11 +137,11 @@ namespace Car_Rental_System.Management {
         /// <summary>
         /// Calculates the total realized revenue from all completed contracts.
         /// </summary>
-        public double CalculateTotalRevenue() {
-            double totalRevenue = 0;
+        public decimal CalculateTotalRevenue() {
+            decimal totalRevenue = 0m;
             foreach (var contract in contracts) {
                 if (contract.Status == ContractStatus.Completed) {
-                    totalRevenue += contract.FinalCost ?? 0.0;
+                    totalRevenue += contract.FinalCost ?? 0.0m;
                 }
             }
             return totalRevenue;

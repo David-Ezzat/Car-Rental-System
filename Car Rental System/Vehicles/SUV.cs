@@ -18,8 +18,8 @@ namespace Car_Rental_System.Vehicles {
             }
         }
 
-        private double costPerAdditionalKilometer;
-        public double CostPerAdditionalKilometer {
+        private decimal costPerAdditionalKilometer;
+        public decimal CostPerAdditionalKilometer {
             get { return costPerAdditionalKilometer; }
             set {
                 if (value <= 0)
@@ -29,11 +29,11 @@ namespace Car_Rental_System.Vehicles {
         }
 
         // Mandatory off-road insurance fee charged per agreed rental day.
-        public const double DailyOffRoadInsuranceFee = 150;
+        public const decimal DailyOffRoadInsuranceFee = 150m;
         #endregion
 
         #region Constructor
-        public SUV(string plateNumber, string model, int yearOfManufacture, double baseRentalPrice, double currentOdometer, double dailyKilometerLimit, double costPerAdditionalKilometer)
+        public SUV(string plateNumber, string model, int yearOfManufacture, decimal baseRentalPrice, double currentOdometer, double dailyKilometerLimit, decimal costPerAdditionalKilometer)
             : base(plateNumber, model, yearOfManufacture, baseRentalPrice, currentOdometer) {
             DailyKilometerLimit = dailyKilometerLimit;
             CostPerAdditionalKilometer = costPerAdditionalKilometer;
@@ -47,17 +47,17 @@ namespace Car_Rental_System.Vehicles {
                 $"Cost per additional kilometer: {CostPerAdditionalKilometer}";
         }
 
-        public override double CalculateInitialCost(int agreedRentalDays) {
+        public override decimal CalculateInitialCost(int agreedRentalDays) {
             return agreedRentalDays * (BaseRentalPrice + DailyOffRoadInsuranceFee);
         }
 
-        public override double CalculateReturnPenalty(int agreedRentalDays, double odometerReadingAtPickup, double odometerReadingAtReturn, double? fuelLevelAtPickup = null, double? fuelLevelAtReturn = null) {
+        public override decimal CalculateReturnPenalty(int agreedRentalDays, double odometerReadingAtPickup, double odometerReadingAtReturn, double? fuelLevelAtPickup = null, double? fuelLevelAtReturn = null) {
             double allowedKilometers = agreedRentalDays * DailyKilometerLimit;
             double traveledKilometers = odometerReadingAtReturn - odometerReadingAtPickup;
             if (traveledKilometers > allowedKilometers)
-                return (traveledKilometers - allowedKilometers) * CostPerAdditionalKilometer;
+                return (decimal)(traveledKilometers - allowedKilometers) * CostPerAdditionalKilometer;
             else
-                return 0;
+                return 0m;
         }
         #endregion
     }

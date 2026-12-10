@@ -113,7 +113,7 @@ namespace Car_Rental_System {
             string plate = ReadNonEmptyString("Plate Number: ");
             string model = ReadNonEmptyString("Model (e.g., Toyota Corolla): ");
             int year = ReadInt("Year of Manufacture: ");
-            double dailyRate = ReadDouble("Base Daily Rental Price: ");
+            decimal dailyRate = ReadDecimal("Base Daily Rental Price: ");
             double odometer = ReadDouble("Current Odometer (km): ");
 
             Vehicle vehicle = type switch
@@ -125,7 +125,7 @@ namespace Car_Rental_System {
                 2 => new SUV(
                     plate, model, year, dailyRate, odometer,
                     ReadDouble("Daily Kilometer Limit: "),
-                    ReadDouble("Cost per Additional Kilometer: ")
+                    ReadDecimal("Cost per Additional Kilometer: ")
                 ),
                 3 => new ElectricVehicle(
                     plate, model, year, dailyRate, odometer,
@@ -291,7 +291,7 @@ namespace Car_Rental_System {
 
         private static void HandleRevenueReport(RentalManager manager) {
             Console.WriteLine("--- Financial Summary ---");
-            double totalRevenue = manager.CalculateTotalRevenue();
+            decimal totalRevenue = manager.CalculateTotalRevenue();
             Console.WriteLine($"Total Completed Contracts Revenue: {totalRevenue:N2} EGP");
         }
         #endregion
@@ -322,6 +322,16 @@ namespace Car_Rental_System {
             while (true) {
                 Console.Write(prompt);
                 if (double.TryParse(Console.ReadLine(), out double value))
+                    return value;
+
+                PrintError("Please enter a valid numeric value.");
+            }
+        }
+
+        private static decimal ReadDecimal(string prompt) {
+            while (true) {
+                Console.Write(prompt);
+                if (decimal.TryParse(Console.ReadLine(), out decimal value))
                     return value;
 
                 PrintError("Please enter a valid numeric value.");

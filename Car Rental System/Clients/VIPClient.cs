@@ -8,10 +8,10 @@
         public const int DefaultMaxVehicles = 3;
 
         // Corporate/VIP clients are fully exempt from paying a security deposit.
-        public const double DefaultSecurityDeposit = 0.0;
+        public const decimal DefaultSecurityDeposit = 0.0m;
 
         // 15% discount applied to the contract cost after category fees and before any penalties.
-        public const double DefaultDiscountRate = 0.15;
+        public const decimal DefaultDiscountRate = 0.15m;
         #endregion
 
         #region Constructor

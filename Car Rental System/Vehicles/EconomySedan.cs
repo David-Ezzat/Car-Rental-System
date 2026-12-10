@@ -20,11 +20,11 @@ namespace Car_Rental_System.Vehicles {
         }
 
         // Fixed penalty applied if the vehicle is returned with a lower fuel level than at pickup.
-        public const double LowFuelPenalty = 300;
+        public const decimal LowFuelPenalty = 300m;
         #endregion
 
         #region Constructor
-        public EconomySedan(string plateNumber, string model, int yearOfManufacture, double baseRentalPrice, double currentOdometer, double fuelLevel)
+        public EconomySedan(string plateNumber, string model, int yearOfManufacture, decimal baseRentalPrice, double currentOdometer, double fuelLevel)
             : base(plateNumber, model, yearOfManufacture, baseRentalPrice, currentOdometer) {
             FuelLevel = fuelLevel;
         }
@@ -36,15 +36,15 @@ namespace Car_Rental_System.Vehicles {
                 $"Fuel level: {FuelLevel}";
         }
 
-        public override double CalculateInitialCost(int agreedRentalDays) {
+        public override decimal CalculateInitialCost(int agreedRentalDays) {
             return agreedRentalDays * BaseRentalPrice;
         }
 
-        public override double CalculateReturnPenalty(int agreedRentalDays, double odometerReadingAtPickup, double odometerReadingAtReturn, double? fuelLevelAtPickup = null, double? fuelLevelAtReturn = null) {
+        public override decimal CalculateReturnPenalty(int agreedRentalDays, double odometerReadingAtPickup, double odometerReadingAtReturn, double? fuelLevelAtPickup = null, double? fuelLevelAtReturn = null) {
             if (fuelLevelAtPickup is null || fuelLevelAtReturn is null)
                 throw new ArgumentNullException(nameof(fuelLevelAtReturn), "Fuel level at pickup and return cannot be null.");
             if (fuelLevelAtReturn < fuelLevelAtPickup) return LowFuelPenalty;
-            else return 0;
+            else return 0m;
         }
         #endregion
     }

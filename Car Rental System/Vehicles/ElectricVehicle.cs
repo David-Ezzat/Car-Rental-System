@@ -20,17 +20,17 @@ namespace Car_Rental_System.Vehicles {
         }
 
         // One-time flat battery charging fee applied per rental contract.
-        public const double BatteryChargingFee =  200;
+        public const decimal BatteryChargingFee = 200m;
 
         // Minimum rental duration (in days) required to qualify for the long-term discount.
         public const int DiscountThresholdDays  = 7;
 
         // 10% discount applied to the rental days cost when the rental period meets the threshold.
-        public const double LongTermDiscountRate = 0.1;
+        public const decimal LongTermDiscountRate = 0.1m;
         #endregion
 
         #region Constructor
-        public ElectricVehicle(string plateNumber, string model, int yearOfManufacture, double baseRentalPrice, double currentOdometer, double batteryCapacity) : base(plateNumber, model, yearOfManufacture, baseRentalPrice, currentOdometer) {
+        public ElectricVehicle(string plateNumber, string model, int yearOfManufacture, decimal baseRentalPrice, double currentOdometer, double batteryCapacity) : base(plateNumber, model, yearOfManufacture, baseRentalPrice, currentOdometer) {
             BatteryCapacity = batteryCapacity;
         }
         #endregion
@@ -40,15 +40,15 @@ namespace Car_Rental_System.Vehicles {
             return $"{base.ToString()} - " +
                 $"Battery capacity: {BatteryCapacity} kWh";
         }
-        public override double CalculateInitialCost(int agreedRentalDays) {
-            double cost = agreedRentalDays * BaseRentalPrice;
+        public override decimal CalculateInitialCost(int agreedRentalDays) {
+            decimal cost = agreedRentalDays * BaseRentalPrice;
             if (agreedRentalDays >= DiscountThresholdDays)
-                cost *= (1 - LongTermDiscountRate);
+                cost *= (1m - LongTermDiscountRate);
             return cost + BatteryChargingFee;
         }
 
-        public override double CalculateReturnPenalty(int agreedRentalDays, double odometerReadingAtPickup, double odometerReadingAtReturn, double? fuelLevelAtPickup = null, double? fuelLevelAtReturn = null) {
-            return 0;
+        public override decimal CalculateReturnPenalty(int agreedRentalDays, double odometerReadingAtPickup, double odometerReadingAtReturn, double? fuelLevelAtPickup = null, double? fuelLevelAtReturn = null) {
+            return 0m;
         }
         #endregion
 

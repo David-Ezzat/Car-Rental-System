@@ -12,10 +12,10 @@ namespace Car_Rental_System.Clients {
         public const int DefaultMaxVehicles = 1;
 
         // Fixed refundable security deposit required upon opening a rental contract.
-        public const double DefaultSecurityDeposit = 2000.0;
+        public const decimal DefaultSecurityDeposit = 2000.0m;
 
         // Individual clients are not eligible for automatic contract discounts.
-        public const double DefaultDiscountRate = 0.0;
+        public const decimal DefaultDiscountRate = 0.0m;
         #endregion
 
         #region Constructor
